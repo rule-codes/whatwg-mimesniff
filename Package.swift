@@ -19,7 +19,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
         .package(url: "https://github.com/rule-codes/incits-4", branch: "main"),
-        .package(url: "https://github.com/rule-codes/whatwg", branch: "main"),
+        .package(url: "https://github.com/rule-codes/whatwg-publications", branch: "main"),
     ],
     targets: [
         .target(
@@ -28,7 +28,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "INCITS 4", package: "incits-4"),
-                .product(name: "WHATWG", package: "whatwg"),
+                .product(name: "WHATWG", package: "whatwg-publications"),
             ]
         ),
         .testTarget(

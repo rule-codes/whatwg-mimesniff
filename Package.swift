@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "WHATWG MIMESniff", targets: ["WHATWG MIMESniff"])
+        .library(name: "WHATWG Mimesniff", targets: ["WHATWG Mimesniff"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -23,7 +23,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "WHATWG MIMESniff",
+            name: "WHATWG Mimesniff",
             dependencies: [
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
@@ -32,9 +32,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "WHATWG MIMESniff Tests",
+            name: "WHATWG Mimesniff Tests",
             dependencies: [
-                .target(name: "WHATWG MIMESniff"),
+                .target(name: "WHATWG Mimesniff"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),

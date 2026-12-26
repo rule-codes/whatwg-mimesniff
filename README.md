@@ -1,6 +1,6 @@
 # whatwg-mimesniff
 
-The WHATWG MIME Sniffing Standard: MIME types parsed and serialized, and the type of a resource told from its bytes.
+The WHATWG Mimesniffing Standard: MIME types parsed and serialized, and the type of a resource told from its bytes.
 
 Class: standard.
 
@@ -9,11 +9,11 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/whatwg-mimesniff", branch: "main")`
-- `.product(name: "WHATWG MIMESniff", package: "whatwg-mimesniff")`
+- `.product(name: "WHATWG Mimesniff", package: "whatwg-mimesniff")`
 
 ## Products
 
-- `WHATWG MIMESniff` (library)
+- `WHATWG Mimesniff` (library)
 
 ## Platforms
 

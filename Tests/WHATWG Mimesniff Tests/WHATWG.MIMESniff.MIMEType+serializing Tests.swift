@@ -1,7 +1,7 @@
 import Byte
 import IETF_RFC_8259
 import Testing
-import WHATWG_MIMESniff
+import WHATWG_Mimesniff
 
 @Suite
 struct `WHATWG.MIMESniff.MIMEType+serializing Tests` {

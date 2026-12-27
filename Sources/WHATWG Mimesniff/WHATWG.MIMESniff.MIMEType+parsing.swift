@@ -5,13 +5,13 @@ extension WHATWG.MIMESniff.MIMEType {
     // SOURCE: MIME Sniffing Standard, "parse a MIME type"
     public init(_ input: some Swift.StringProtocol) throws(Error) {
         var rest = Self.trimmed(ArraySlice(input.utf8))
-        let slash = rest.firstIndex(of: UInt8(ascii: "/"))
-        guard let type = Self.token(rest[..<(slash ?? rest.endIndex)]) else { throw .invalidType }
-        guard let slash else { throw .missingSlash }
-        rest = rest[rest.index(after: slash)...]
-        let essenceEnd = rest.firstIndex(of: UInt8(ascii: ";")) ?? rest.endIndex
-        guard let subtype = Self.token(Self.trimmedEnd(rest[..<essenceEnd])) else { throw .invalidSubtype }
-        self.init(type: type, subtype: subtype, parameters: Self.parameters(in: rest[essenceEnd...]))
+        let typeUnits = rest.prefix { $0 != UInt8(ascii: "/") }
+        guard let type = Self.token(typeUnits) else { throw .invalidType }
+        rest = rest.dropFirst(typeUnits.count)
+        guard rest.popFirst() != nil else { throw .missingSlash }
+        let subtypeUnits = rest.prefix { $0 != UInt8(ascii: ";") }
+        guard let subtype = Self.token(Self.trimmedEnd(subtypeUnits)) else { throw .invalidSubtype }
+        self.init(type: type, subtype: subtype, parameters: Self.parameters(in: rest.dropFirst(subtypeUnits.count)))
     }
 
     // SOURCE: MIME Sniffing Standard, "parse a MIME type from bytes"
@@ -34,7 +34,7 @@ extension WHATWG.MIMESniff.MIMEType {
         while !rest.isEmpty {
             rest = rest.dropFirst().drop(while: isWhitespace)
             let name = rest.prefix { $0 != UInt8(ascii: ";") && $0 != UInt8(ascii: "=") }
-            rest = rest[name.endIndex...]
+            rest = rest.dropFirst(name.count)
             if rest.first == UInt8(ascii: ";") { continue }
             rest = rest.dropFirst()
             if rest.isEmpty { break }
@@ -44,7 +44,7 @@ extension WHATWG.MIMESniff.MIMEType {
                 rest = rest.drop { $0 != UInt8(ascii: ";") }
             } else {
                 let unquoted = rest.prefix { $0 != UInt8(ascii: ";") }
-                rest = rest[unquoted.endIndex...]
+                rest = rest.dropFirst(unquoted.count)
                 value = string(trimmedEnd(unquoted))
                 if value.isEmpty { continue }
             }

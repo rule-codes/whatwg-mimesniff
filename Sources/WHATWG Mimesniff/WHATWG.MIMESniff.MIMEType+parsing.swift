@@ -17,7 +17,7 @@ extension WHATWG.MIMESniff.MIMEType {
     // SOURCE: MIME Sniffing Standard, "parse a MIME type from bytes"
     public init(isomorphic bytes: some Swift.Collection<Byte>) throws(Error) {
         var units: [UInt8] = []
-        for byte in bytes.lazy.map(\.underlying) {
+        for byte in bytes.lazy.map({ $0.underlying }) {
             if byte < 0x80 {
                 units.append(byte)
             } else {

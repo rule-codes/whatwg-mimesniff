@@ -47,5 +47,9 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 
 ## Left out
 
-- Telling the type of a resource from its bytes (the standard's sniffing and pattern matching): not written yet.
-- Minimizing a supported MIME type and the MIME type groups: no package uses them yet.
+- Telling the type of a resource from its bytes (the standard's sniffing and pattern matching): not done yet, [rule-codes/Issues#418](https://github.com/rule-codes/Issues/issues/418)
+- Minimizing a supported MIME type and the MIME type groups: not done yet, [rule-codes/Issues#419](https://github.com/rule-codes/Issues/issues/419)
+
+## Notice
+
+The notices of third-party material are in [NOTICE.md](NOTICE.md).
